@@ -84,7 +84,7 @@
       'section.results': 'Results',
       'status.notRun': 'No check has run yet.',
       'summary.showLatex': 'Show generated CZT LaTeX',
-      'footer.local': 'Your document stays on this Mac. The local service accepts connections only from 127.0.0.1.',
+      'footer.local': 'Your document stays on this computer. The local service accepts connections only from 127.0.0.1.',
       'connection.initial': 'Connecting to WPS Writer and checking local CZT…',
       'group.logic': 'Logic',
       'group.schemas': 'Schemas',
@@ -128,9 +128,14 @@
       'empty.records': 'No entries.',
       'empty.references': 'No links between Z blocks found yet.',
       'connection.wpsAndCztReady': 'WPS Writer and local CZT are ready.',
-      'connection.wpsReadyNoCzt': 'WPS Writer is connected. Install CZT to run type checks.',
+      'connection.wpsReadyNoCzt': 'WPS Writer is connected. CZT will download automatically when you run Type Check.',
       'connection.wpsUnavailable': 'Could not connect to WPS. Open this pane from the ZWord tab in Writer.',
-      'connection.cztMissing': 'CZT JAR not found. Install it at ~/.local/share/czt/czt.jar or set CZT_JAR.',
+      'connection.cztMissing': 'CZT JAR is missing. Run Type Check while online to install it automatically.',
+      'connection.cztDownloadFailed': 'Could not download CZT from its official server. Check your internet connection and retry Type Check.',
+      'connection.cztIntegrityFailed': 'The downloaded CZT file failed its SHA-256 check and was not installed.',
+      'connection.cztInvalidArchive': 'The downloaded file is not a valid CZT JAR archive.',
+      'connection.cztTooLarge': 'The downloaded CZT file is larger than the allowed size.',
+      'connection.javaMissing': 'Java was not found. Install Java 17 or later, then restart ZWord.',
       'connection.checking': 'Connecting to WPS Writer and checking local CZT…',
       'connection.insertedSymbol': 'Inserted: {symbol}',
       'connection.insertedSymbolIntoField': 'Inserted {symbol} into {field}.',
@@ -221,7 +226,7 @@
       'section.check': 'Проверка спецификации', 'hint.check': 'Добавьте базовые типы, используемые в схемах. Проверяются ZWord-блоки текущего документа.',
       'button.typeCheck': 'Проверить через CZT', 'button.bracketCheck': 'Проверить парность скобок', 'section.results': 'Результаты',
       'status.notRun': 'Проверка ещё не запускалась.', 'summary.showLatex': 'Показать сгенерированный CZT LaTeX',
-      'footer.local': 'Документ остаётся на этом Mac. Локальный сервис принимает подключения только с 127.0.0.1.',
+      'footer.local': 'Документ остаётся на этом компьютере. Локальный сервис принимает подключения только с 127.0.0.1.',
       'connection.initial': 'Подключаюсь к WPS Writer и проверяю локальный CZT…',
       'ribbon.tab': 'Z', 'ribbon.group.paragraphs': 'Абзацы', 'ribbon.group.schemas': 'Схемы', 'ribbon.group.logic': 'Логика',
       'ribbon.group.sets': 'Множества', 'ribbon.group.relations': 'Отношения', 'ribbon.group.functions': 'Функции',
@@ -241,9 +246,14 @@
       'kind.typeAlias': 'Определение типа', 'kind.axdef': 'Аксиоматическое определение', 'kind.gendef': 'Обобщённое определение', 'kind.declaration': 'Объявление',
       'index.schemasAndDefinitions': 'Схемы и определения', 'index.declarations': 'Объявления', 'index.types': 'Типы', 'index.links': 'Связи спецификации',
       'empty.records': 'Нет записей.', 'empty.references': 'Ссылки между Z-блоками пока не найдены.',
-      'connection.wpsAndCztReady': 'WPS Writer и локальный CZT готовы.', 'connection.wpsReadyNoCzt': 'WPS Writer подключён. Установите CZT для типовой проверки.',
+      'connection.wpsAndCztReady': 'WPS Writer и локальный CZT готовы.', 'connection.wpsReadyNoCzt': 'WPS Writer подключён. CZT автоматически загрузится при запуске проверки типов.',
       'connection.wpsUnavailable': 'Не удалось подключиться к WPS. Откройте панель из вкладки ZWord в Writer.',
-      'connection.cztMissing': 'CZT JAR не найден. Установите его в ~/.local/share/czt/czt.jar или задайте CZT_JAR.',
+      'connection.cztMissing': 'CZT JAR не найден. Запустите проверку типов при подключении к интернету, чтобы установить его автоматически.',
+      'connection.cztDownloadFailed': 'Не удалось загрузить CZT с официального сервера. Проверьте интернет и повторите проверку типов.',
+      'connection.cztIntegrityFailed': 'SHA-256 загруженного файла CZT не совпал. Файл не был установлен.',
+      'connection.cztInvalidArchive': 'Загруженный файл CZT не является корректным архивом JAR.',
+      'connection.cztTooLarge': 'Размер загруженного файла CZT превышает допустимый предел.',
+      'connection.javaMissing': 'Java не найдена. Установите Java 17 или новее и перезапустите ZWord.',
       'connection.checking': 'Подключаюсь к WPS Writer и проверяю локальный CZT…', 'connection.insertedSymbol': 'Вставлено: {symbol}',
       'connection.insertedSymbolIntoField': 'Вставлен {symbol} в поле «{field}».',
       'connection.insertSymbolFailed': 'Не удалось вставить «{symbol}»: {error}', 'connection.selectedBlock': 'Выбран блок {name} в документе.',
@@ -304,7 +314,7 @@
       'section.check': '规格检查', 'hint.check': '添加模式中使用的给定类型。检查当前文档中由 ZWord 标记的内容。',
       'button.typeCheck': '使用 CZT 检查', 'button.bracketCheck': '检查括号匹配', 'section.results': '结果',
       'status.notRun': '尚未运行检查。', 'summary.showLatex': '显示生成的 CZT LaTeX',
-      'footer.local': '文档保留在此 Mac 上。本地服务只接受来自 127.0.0.1 的连接。',
+      'footer.local': '文档保留在此电脑上。本地服务只接受来自 127.0.0.1 的连接。',
       'connection.initial': '正在连接 WPS Writer 并检查本地 CZT…',
       'ribbon.tab': 'Z', 'ribbon.group.paragraphs': '段落', 'ribbon.group.schemas': '模式', 'ribbon.group.logic': '逻辑',
       'ribbon.group.sets': '集合', 'ribbon.group.relations': '关系', 'ribbon.group.functions': '函数',
@@ -323,9 +333,14 @@
       'kind.axdef': '公理定义', 'kind.gendef': '泛型定义', 'kind.declaration': '声明',
       'index.schemasAndDefinitions': '模式与定义', 'index.declarations': '声明', 'index.types': '类型', 'index.links': '规格引用关系',
       'empty.records': '没有条目。', 'empty.references': '尚未发现 Z 块之间的引用。',
-      'connection.wpsAndCztReady': 'WPS Writer 和本地 CZT 已就绪。', 'connection.wpsReadyNoCzt': '已连接 WPS Writer。安装 CZT 后可运行类型检查。',
+      'connection.wpsAndCztReady': 'WPS Writer 和本地 CZT 已就绪。', 'connection.wpsReadyNoCzt': '已连接 WPS Writer。运行类型检查时将自动下载 CZT。',
       'connection.wpsUnavailable': '无法连接 WPS。请从 Writer 的 ZWord 选项卡打开此面板。',
-      'connection.cztMissing': '未找到 CZT JAR。请安装到 ~/.local/share/czt/czt.jar 或设置 CZT_JAR。',
+      'connection.cztMissing': '未找到 CZT JAR。联网运行类型检查即可自动安装。',
+      'connection.cztDownloadFailed': '无法从 CZT 官方服务器下载文件。请检查网络连接后重试。',
+      'connection.cztIntegrityFailed': '下载的 CZT 文件未通过 SHA-256 校验，因此未安装。',
+      'connection.cztInvalidArchive': '下载的文件不是有效的 CZT JAR 存档。',
+      'connection.cztTooLarge': '下载的 CZT 文件超过了允许的大小。',
+      'connection.javaMissing': '未找到 Java。请安装 Java 17 或更高版本，然后重新启动 ZWord。',
       'connection.checking': '正在连接 WPS Writer 并检查本地 CZT…', 'connection.insertedSymbol': '已插入：{symbol}',
       'connection.insertedSymbolIntoField': '已将 {symbol} 插入到“{field}”字段。',
       'connection.insertSymbolFailed': '无法插入“{symbol}”：{error}', 'connection.selectedBlock': '已在文档中选中 {name}。',
@@ -379,7 +394,12 @@
     'Блок больше не найден. Обновите указатель документа и повторите переход.': 'connection.blockGone',
     'Структура документа изменилась. Обновите указатель и повторите переход.': 'connection.documentChanged',
     'Эта версия WPS не поддерживает переход к диапазону ZWord.': 'connection.selectUnsupported',
-    'Имя переменной должно начинаться с латинской буквы.': 'validation.variableName'
+    'Имя переменной должно начинаться с латинской буквы.': 'validation.variableName',
+    'Не удалось загрузить CZT с официального сервера. Проверьте подключение к интернету и повторите проверку.': 'connection.cztDownloadFailed',
+    'Downloaded CZT failed its SHA-256 verification and was not installed.': 'connection.cztIntegrityFailed',
+    'Загруженный файл CZT не является корректным архивом JAR.': 'connection.cztInvalidArchive',
+    'Размер загруженного файла CZT превышает допустимый предел.': 'connection.cztTooLarge',
+    'Java не найден. Установите Java 17 или новее и перезапустите ZWord.': 'connection.javaMissing'
   };
 
   const identifierLabels = {
@@ -452,7 +472,7 @@
     if (match) return t('validation.constructorArgument', { name: match[1] });
     match = /^Параметр (.+) указан несколько раз\.$/.exec(message);
     if (match) return t('validation.genericParamDuplicate', { name: match[1] });
-    if (/^CZT не найден/.test(message)) return t('connection.cztMissing');
+    if (/^CZT (?:JAR )?не найден/.test(message)) return t('connection.cztMissing');
     return message;
   }
 

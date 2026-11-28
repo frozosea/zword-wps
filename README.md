@@ -1,81 +1,93 @@
-# ZWord для WPS Office на macOS
+# ZWord for WPS Office
 
-Локальная WPS Writer надстройка для редактирования Z-нотации и типовой проверки через Community Z Tools. Интерфейс использует HTML/CSS/Vanilla JavaScript, интеграция с документом — WPS JS Add-in API, backend — встроенный HTTP-модуль Node.js.
+ZWord is a local WPS Writer add-in for editing Z notation and checking specifications with Community Z Tools (CZT). The task pane is built with HTML, CSS, and vanilla JavaScript; a small Node.js service connects it to WPS and runs the type checker.
 
-Интерфейс по умолчанию на английском языке. Переключатель в верхней части панели предлагает русский и упрощённый китайский; выбор сохраняется локально в браузере WPS.
+English is the default interface language. Russian and Simplified Chinese are also available from the language selector.
 
-## Возможности
+## Features
 
-- Вкладка Z в ленте WPS повторяет структуру Z Word Tools 3.3: группы Paragraphs, Schemas, Logic, Sets, Relations, Functions, Numbers, Sequences, Bags и Tools. Кнопки символов вставляют запись в позицию курсора, а кнопки форм открывают нужный раздел панели.
-- Палитра Z оформлена как компактное окно старого Word и показывает группы символов Z. Кнопка Ω рядом с полями выражений открывает контекстную палитру и вставляет символ в позицию курсора; кнопки ленты тоже отправляют символ в последнее активное поле, пока панель открыта. Выбор языка синхронизируется с подписями вкладки WPS.
-- Схемы с рамкой, именем и разделительной линией между объявлениями и предикатами. Это обычные редактируемые таблицы WPS, не изображения.
-- Вставка Schema, Axiomatic Definition, Generic Definition, Given Types, Free Types и Horizontal Schema.
-- Формы создания базовых типов (`[Person, Phone]`) и свободных типов с конструкторами, включая конструкторы с аргументами. Конструктор типа помогает собрать множества, произведения, отношения и распространённые виды функций.
-- Форма именованного определения типа, например `Date == ℕ`, и каталог найденных типов.
-- Указатель схем, объявлений и определений, карта найденных ссылок между блоками и переход к соответствующему месту документа.
-- Отдельная проверка парности скобок перед полной типовой проверкой.
-- Content controls с тегами `zword:<kind>` сохраняются в DOCX. Type Check читает их из текущего открытого документа, поэтому учитывает правки в WPS и повторное открытие.
-- Конвертация Unicode Z в CZT LaTeX и вызов настоящего CZT через `java -jar <czt.jar> <temp.tex>`. Панель показывает LaTeX, stdout, stderr и exit code; для диагностики с номером строки доступна кнопка перехода к содержащему её блоку WPS.
-- Backend слушает только `127.0.0.1`; API принимает спецификацию, но не путь к программе или команду.
+- A **Z** ribbon tab with tools for paragraphs, schemas, logic, sets, relations, functions, sequences, bags, and numbers.
+- A Z-symbol palette that inserts special characters at the cursor or into the active form field.
+- Editable WPS tables for schemas, plus forms for axiomatic, generic, horizontal, given-type, free-type, and named-type definitions.
+- A document index for types, schemas, declarations, and links between ZWord blocks.
+- Bracket matching and CZT type checking. Diagnostics include source lines and links back to the relevant document block.
+- WPS content controls tagged `zword:<kind>` keep managed blocks identifiable when the document is reopened.
+- A local-only backend that listens on `127.0.0.1` and accepts specification text, not shell commands or executable paths.
 
-## Требования
+## Install from the DMG
 
-- WPS Office для macOS с Writer и поддержкой JS Add-ins.
-- Node.js 18+ и Java 17+.
-- CZT JAR: `~/.local/share/czt/czt.jar`, либо переменная `CZT_JAR`. Также проверяется JAR в `~/Library/Application Support/CZT Word Integration/czt.jar`.
+The installer is designed for macOS with WPS Office Writer.
 
-WPS использует собственные `Application` / `Selection` / `Tables` APIs, а не Office.js. Структура надстройки — `manifest.xml`, `ribbon.xml` и локальная веб-панель. Для схем используется API таблиц, потому что WPS документирует `WordOpenXML` как чтение.
+1. Build the disk image from this source tree:
 
-## Установка и запуск
+   ```bash
+   ./scripts/build-dmg.sh
+   ```
+
+2. Open `dist/ZWord-0.2.0-macOS.dmg` and launch **Install ZWord.app**.
+3. Wait for the installer to detect WPS, install missing runtimes, register the add-in, and run its checks.
+4. Restart WPS Writer so it loads the Z ribbon tab.
+
+The installer works in the current macOS user account and does not require `sudo`. It installs the add-in under `~/Library/Application Support/ZWord/App`, stores its CZT JAR in `~/Library/Application Support/ZWord/CZT`, and starts the local server with a per-user LaunchAgent. It runs the unit tests, CZT integration tests, and HTTP smoke checks for the server, WPS manifest, ribbon, task pane, and Type Check API.
+
+If Node.js 18+ or Java 17+ is missing, the installer downloads Node.js 22 LTS and a Temurin Java 17 runtime into ZWord's own support directory. Existing compatible runtimes are reused. An internet connection is required when a runtime or CZT must be downloaded.
+
+The official CZT project does not publish a ready-to-run JAR in [GitHub Releases](https://github.com/community-z-users/czt/releases). ZWord downloads the standalone JAR from the [official CZT SourceForge files](https://sourceforge.net/projects/czt/files/) and verifies its pinned SHA-256 before installation.
+
+This DMG is not notarized. If macOS blocks the installer, Control-click **Install ZWord.app** and choose **Open**.
+
+## Manual setup from source
+
+Manual setup requires Node.js 18+, npm, Java 17+, and WPS Office for macOS.
 
 ```bash
 ./install.sh
 ./start.sh
 ```
 
-Установщик добавляет локальную запись `ZWord` в WPS `publish.xml` пользователя без `sudo` и не отправляет данные наружу. Backend и веб-панель доступны на `http://127.0.0.1:38454`. Пока панель используется, оставьте `start.sh` запущенным. Перезапустите WPS Writer, откройте вкладку **Z** и выберите нужную команду либо **Open ZWord**.
+`install.sh` registers ZWord in the current user's WPS `publish.xml`; `start.sh` runs the local service in the foreground. Leave it running while using the pane.
 
-Удаление регистрации:
+To remove a DMG installation, run:
 
 ```bash
 ./uninstall.sh
 ```
 
-Установщик сохраняет остальные записи WPS надстроек и обновляет только запись с именем `ZWord`.
+The uninstaller stops the LaunchAgent, removes only ZWord entries from WPS add-in registries, and deletes ZWord's installed app, CZT copy, and bundled runtimes. Other WPS add-ins are preserved. Restart WPS Writer to unload an already-open ribbon tab.
 
-## Проверки
+## Run checks and build the DMG
 
 ```bash
 npm test
 npm run test:czt
+shellcheck scripts/macos-installer.sh scripts/build-dmg.sh uninstall.sh
+./scripts/build-dmg.sh
 ```
 
-`test/PhoneDB.tex` проверяет Given Types и схему состояния PhoneDB. `test/PhoneDB-error.tex` содержит необъявленное имя `missingMembers`. Тест CZT проверяет правильную спецификацию, ошибочную спецификацию и LaTeX, созданный из Unicode-полей.
+`npm test` covers the UI helpers, document integration, translations, and CZT resolver. `npm run test:czt` checks valid and invalid specifications, generated Z notation, and diagnostic source mapping. The DMG builder verifies the image, checks the installer app signature, mounts the image, and runs the installer's non-mutating WPS/runtime detection mode.
 
-Ручная проверка в WPS Writer:
+## Troubleshooting
 
-1. Вставьте Given Types `Person, Phone`, именованный тип `Date == ℕ`, свободный тип `Tree` и PhoneDB-схему.
-2. Сохраните DOCX, закройте и откройте его снова.
-3. Измените объявление или предикат непосредственно в таблице схемы; проверьте скобки и затем запустите Type Check.
-4. Нажмите на схему или объявление в указателе и убедитесь, что WPS выделил этот блок.
-5. Для проверки ошибки замените `members` в предикате на `missingMembers`, запустите CZT и нажмите на появившуюся диагностику.
+- **WPS Office was not found:** make sure the WPS app is installed in `/Applications`, `~/Applications`, `~/Desktop`, or `~/Downloads`, or that Spotlight can find it. The installer checks the WPS bundle identifier and its user container.
+- **Type Check reports an undeclared name:** add the corresponding Given Types block with ZWord's **Given Types** form. Type Check reads tagged ZWord content controls; ordinary untagged text is not included in the generated specification.
+- **Exit code is 0 but CZT prints `ERROR`:** CZT can report specification errors while its process exits successfully. ZWord also inspects CZT diagnostics and marks the check as failed.
+- **The ribbon tab is missing after installation:** restart WPS Writer so it reloads the add-in registry.
+- **Port 38454 is occupied:** the installer migrates a recognized ZWord server to the LaunchAgent. It leaves unrelated processes untouched and reports a port conflict.
 
-## Ограничения MVP
+ZWord stores generated temporary `.tex` files in the operating system's temporary directory and deletes them after each check. The document is not uploaded to a remote service.
 
-- Проверяются ZWord-конструкции внутри размеченных content controls. Если пользователь удалит сам content control, фрагмент перестанет входить в проверку; редактирование текста или ячеек сохраняет тег.
-- Переход к записи указателя выделяет весь соответствующий блок, а не отдельную ячейку или символ внутри него.
-- Карта зависимостей строится по точным именам в тексте размеченных блоков; она не заменяет синтаксический анализ CZT.
-- Надстройка ориентирована на Z Standard и CZT. Старый Z Word Tools также описывает режим скрытия Z и конвертацию Spivey Z; эти режимы в WPS-надстройке пока не реализованы.
-- В Basic Structures используются редактируемые заполнители (`Type`, `predicate`, `SchemaA`, `SchemaB`). Перед проверкой замените их корректным текстом.
-- Конвертер переводит кнопочные Unicode-символы и `dom` / `ran`; произвольные Unicode-выражения могут потребовать ручной записи CZT LaTeX.
-- WPS JS APIs различаются между выпусками. Поддержка локальной регистрации проверяется на установленной версии WPS; если панель не появляется, обновите WPS и проверьте, что `publish.xml` содержит запись ZWord.
+## Implementation notes
 
-## Документация WPS
+WPS uses its own `Application`, `Selection`, and `Tables` APIs rather than Office.js. Schemas are inserted as editable WPS tables because WPS documents `WordOpenXML` as read-only.
 
-- [Разработка WPS-клиента и поддержка macOS](https://open.wps.cn/documents/app-integration-dev/wps365/client/wpsoffice/wps-integration-mode/wps-client-dev-introduction)
-- [Создание первого JS Add-in](https://open.wps.cn/documents/app-integration-dev/wps365/client/wpsoffice/wps-integration-mode/wps-addin-development/generate-the-first-wps-addin)
-- [Настройка ленты WPS](https://open.wps.cn/documents/app-integration-dev/wps365/client/wpsoffice/jsapi/addin-api/customize-ribbon/overview)
-- [Selection API](https://open.wps.cn/documents/app-integration-dev/wps365/client/wpsoffice/jsapi/wps/Selection/obj)
-- [Range.Select API](https://open.wps.cn/documents/app-integration-dev/wps365/client/wpsoffice/jsapi/wps/Range/member/Select)
-- [Tables.Add API](https://open.wps.cn/documents/app-integration-dev/wps365/client/wpsoffice/jsapi/wps/Tables/member/Add)
-- [ContentControls API](https://open.wps.cn/documents/app-integration-dev/wps365/client/wpsoffice/jsapi/wps/ContentControls/obj)
+The add-in targets Z Standard and CZT. It checks ZWord-managed content controls; removing the content control also removes that block from Type Check input. The dependency index is based on exact names in managed blocks and does not replace CZT parsing.
+
+## WPS documentation
+
+- [WPS client and macOS integration](https://open.wps.cn/documents/app-integration-dev/wps365/client/wpsoffice/wps-integration-mode/wps-client-dev-introduction)
+- [Create a JS add-in](https://open.wps.cn/documents/app-integration-dev/wps365/client/wpsoffice/wps-integration-mode/wps-addin-development/generate-the-first-js-addin)
+- [Customize the WPS ribbon](https://open.wps.cn/documents/app-integration-dev/wps365/client/wpsoffice/jsapi/addin-api/customize-ribbon/overview)
+- [WPS Selection API](https://open.wps.cn/documents/app-integration-dev/wps365/client/wpsoffice/jsapi/wps/Selection/obj)
+- [WPS Range.Select API](https://open.wps.cn/documents/app-integration-dev/wps365/client/wpsoffice/jsapi/wps/Range/member/Select)
+- [WPS Tables.Add API](https://open.wps.cn/documents/app-integration-dev/wps365/client/wpsoffice/jsapi/wps/Tables/member/Add)
+- [WPS ContentControls API](https://open.wps.cn/documents/app-integration-dev/wps365/client/wpsoffice/jsapi/wps/ContentControls/obj)

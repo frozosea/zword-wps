@@ -306,7 +306,7 @@ function showError(element, error) {
 
 function refreshControls() {
   for (const button of wpsButtons) button.disabled = !wpsReady;
-  typeCheckButton.disabled = !wpsReady || !cztReady;
+  typeCheckButton.disabled = !wpsReady;
   bracketCheckButton.disabled = !wpsReady;
 }
 
@@ -861,6 +861,8 @@ typeCheckButton.addEventListener('click', async () => {
       }
       throw error;
     }
+    cztReady = true;
+    localizedState(connection, 'connection.wpsAndCztReady', {}, 'success');
     lastCztResult = result;
     lastCztLineMap = generatedDocument.lineToSource;
     renderCztOutput(result);
@@ -894,9 +896,11 @@ async function checkLocalCzt() {
   try {
     const response = await fetch('/api/health', { cache: 'no-store' });
     const health = await response.json();
-    if (!response.ok || !health.cztReady) throw new Error('CZT не найден. Установите его в ~/.local/share/czt/czt.jar или задайте CZT_JAR.');
-    cztReady = true;
-    if (wpsReady) localizedState(connection, 'connection.wpsAndCztReady', {}, 'success');
+    if (!response.ok) throw new Error(I18n.t('check.serverError', { status: response.status }));
+    cztReady = Boolean(health.cztReady);
+    if (wpsReady) {
+      localizedState(connection, cztReady ? 'connection.wpsAndCztReady' : 'connection.wpsReadyNoCzt', {}, cztReady ? 'success' : 'busy');
+    }
   } catch (error) {
     cztReady = false;
     showError(connection, error);
@@ -921,7 +925,7 @@ async function initialize() {
   if (!wpsReady) {
     localizedState(connection, 'connection.wpsUnavailable', {}, 'error');
   } else {
-    localizedState(connection, cztReady ? 'connection.wpsAndCztReady' : 'connection.wpsReadyNoCzt', {}, cztReady ? 'success' : 'error');
+    localizedState(connection, cztReady ? 'connection.wpsAndCztReady' : 'connection.wpsReadyNoCzt', {}, cztReady ? 'success' : 'busy');
     try {
       const sections = refreshTypeCatalog();
       refreshDocumentIndex(sections);
