@@ -20,6 +20,7 @@ const STATIC_FILES = new Map([
   ['/taskpane.html', ['src/taskpane.html', 'text/html; charset=utf-8']],
   ['/app.js', ['src/app.js', 'text/javascript; charset=utf-8']],
   ['/i18n.js', ['src/i18n.js', 'text/javascript; charset=utf-8']],
+  ['/field-symbols.js', ['src/field-symbols.js', 'text/javascript; charset=utf-8']],
   ['/zspec.js', ['src/zspec.js', 'text/javascript; charset=utf-8']],
   ['/wps-document.js', ['src/wps-document.js', 'text/javascript; charset=utf-8']],
   ['/style.css', ['src/style.css', 'text/css; charset=utf-8']]

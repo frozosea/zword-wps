@@ -13,6 +13,9 @@ const resultStatus = document.getElementById('result-status');
 const cztOutput = document.getElementById('czt-output');
 const latexOutput = document.getElementById('latex-output');
 const symbolHost = document.getElementById('symbols');
+const formSymbolPicker = document.getElementById('form-symbol-picker');
+const formSymbolCategory = document.getElementById('form-symbol-category');
+const formSymbolGrid = document.getElementById('form-symbol-grid');
 const givenNames = document.getElementById('given-type-names');
 const givenPreview = document.getElementById('given-type-preview');
 const freeTypeName = document.getElementById('free-type-name');
@@ -41,6 +44,9 @@ const horizontalPredicates = document.getElementById('horizontal-predicates');
 const horizontalPreview = document.getElementById('horizontal-preview');
 const languageSelect = document.getElementById('language-select');
 const SECTION_REQUEST_KEY = 'zword-open-section';
+const FORM_SYMBOL_TARGET_KEY = ZWordFieldSymbols.targetStorageKey;
+const FORM_SYMBOL_REQUEST_KEY = ZWordFieldSymbols.requestStorageKey;
+const FORM_SYMBOL_TARGET_MAX_AGE = 5 * 60 * 1000;
 
 const wpsButtons = [
   'insert-given-types', 'insert-free-type', 'insert-type-alias', 'add-type-declaration', 'refresh-types',
@@ -51,8 +57,164 @@ let cztReady = false;
 let lastCztResult = null;
 let lastCztLineMap = null;
 let lastBracketErrors = null;
+let activeFormSymbolEditor = null;
+let activeFormSymbolEditorAt = 0;
+let pickerTarget = null;
+let pickerTrigger = null;
+let selectedSymbolGroup = 'sets';
+let lastAppBlurAt = 0;
+let lastRibbonRequestAt = 0;
 
 I18n.init(document);
+
+function rememberFormSymbolEditor(field) {
+  if (!ZWordFieldSymbols.supports(field)) return false;
+  activeFormSymbolEditor = field;
+  activeFormSymbolEditorAt = Date.now();
+  try {
+    localStorage.setItem(FORM_SYMBOL_TARGET_KEY, JSON.stringify({ fieldId: field.id, updatedAt: Date.now() }));
+  } catch {}
+  return true;
+}
+
+function clearFormSymbolEditor(removeStored = true) {
+  activeFormSymbolEditor = null;
+  activeFormSymbolEditorAt = 0;
+  if (removeStored) {
+    try { localStorage.removeItem(FORM_SYMBOL_TARGET_KEY); } catch {}
+  }
+}
+
+function insertIntoFormSymbolEditor(field, symbol) {
+  if (!ZWordFieldSymbols.insertAtSelection(field, symbol)) return false;
+  field.focus({ preventScroll: true });
+  field.dispatchEvent(new Event('input', { bubbles: true }));
+  rememberFormSymbolEditor(field);
+  const label = document.querySelector(`label[for="${field.id}"]`);
+  localizedState(connection, 'connection.insertedSymbolIntoField', {
+    symbol,
+    field: label ? label.textContent.trim() : field.id
+  }, 'success');
+  return true;
+}
+
+function closeFormSymbolPicker(restoreTarget = false) {
+  formSymbolPicker.hidden = true;
+  if (pickerTrigger) pickerTrigger.setAttribute('aria-expanded', 'false');
+  const target = pickerTarget;
+  pickerTarget = null;
+  pickerTrigger = null;
+  if (restoreTarget && target) target.focus({ preventScroll: true });
+}
+
+function renderFormSymbolCategory() {
+  formSymbolCategory.replaceChildren();
+  for (const group of ZSpec.symbolGroups) {
+    const option = document.createElement('option');
+    option.value = group.id;
+    option.textContent = I18n.t(`group.${group.id}`);
+    formSymbolCategory.append(option);
+  }
+  if (!ZSpec.symbolGroups.some((group) => group.id === selectedSymbolGroup)) {
+    selectedSymbolGroup = ZSpec.symbolGroups[0]?.id || '';
+  }
+  formSymbolCategory.value = selectedSymbolGroup;
+}
+
+function renderFormSymbolGrid() {
+  formSymbolGrid.replaceChildren();
+  const group = ZSpec.symbolGroups.find((item) => item.id === formSymbolCategory.value);
+  if (!group) return;
+  for (const symbol of group.symbols) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    if (Array.from(symbol).length > 2) button.classList.add('symbol-text');
+    button.textContent = symbol;
+    button.title = I18n.t('button.insertSymbol', { symbol });
+    button.setAttribute('aria-label', I18n.t('button.insertSymbol', { symbol }));
+    button.addEventListener('click', () => {
+      const target = pickerTarget;
+      if (!insertIntoFormSymbolEditor(target, symbol)) {
+        closeFormSymbolPicker(true);
+        return;
+      }
+      closeFormSymbolPicker();
+    });
+    formSymbolGrid.append(button);
+  }
+}
+
+function openFormSymbolPicker(targetId, trigger) {
+  const target = document.getElementById(targetId);
+  if (!ZWordFieldSymbols.supports(target)) return;
+  pickerTarget = target;
+  pickerTrigger = trigger;
+  rememberFormSymbolEditor(target);
+  renderFormSymbolCategory();
+  renderFormSymbolGrid();
+  formSymbolPicker.hidden = false;
+  trigger.setAttribute('aria-expanded', 'true');
+
+  const rect = trigger.getBoundingClientRect();
+  const popup = formSymbolPicker.getBoundingClientRect();
+  const margin = 8;
+  const left = Math.max(margin, Math.min(rect.left, window.innerWidth - popup.width - margin));
+  let top = rect.bottom + 6;
+  if (top + popup.height > window.innerHeight - margin) top = Math.max(margin, rect.top - popup.height - 6);
+  formSymbolPicker.style.left = `${left}px`;
+  formSymbolPicker.style.top = `${top}px`;
+  formSymbolCategory.focus({ preventScroll: true });
+}
+
+document.addEventListener('focusin', (event) => {
+  const target = event.target;
+  if (ZWordFieldSymbols.supports(target)) {
+    rememberFormSymbolEditor(target);
+    return;
+  }
+  if (target.closest?.('#form-symbol-picker, .field-symbol-trigger, #symbols-panel')) return;
+  if (target.matches?.('input, textarea, select, button')) clearFormSymbolEditor();
+});
+
+for (const eventName of ['input', 'keyup', 'pointerup', 'select']) {
+  document.addEventListener(eventName, (event) => {
+    if (ZWordFieldSymbols.supports(event.target)) rememberFormSymbolEditor(event.target);
+  }, true);
+}
+
+document.querySelectorAll('.field-symbol-trigger').forEach((trigger) => {
+  trigger.addEventListener('click', () => openFormSymbolPicker(trigger.dataset.symbolTarget, trigger));
+});
+
+formSymbolCategory.addEventListener('change', () => {
+  selectedSymbolGroup = formSymbolCategory.value;
+  renderFormSymbolGrid();
+});
+document.getElementById('close-form-symbol-picker').addEventListener('click', () => closeFormSymbolPicker(true));
+document.addEventListener('pointerdown', (event) => {
+  if (formSymbolPicker.hidden || formSymbolPicker.contains(event.target) || event.target.closest?.('.field-symbol-trigger')) return;
+  closeFormSymbolPicker();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !formSymbolPicker.hidden) {
+    event.preventDefault();
+    closeFormSymbolPicker(true);
+  }
+});
+document.addEventListener('scroll', (event) => {
+  if (!formSymbolPicker.hidden && !formSymbolPicker.contains(event.target)) closeFormSymbolPicker();
+}, true);
+
+window.addEventListener('blur', () => {
+  const blurAt = Date.now();
+  lastAppBlurAt = blurAt;
+  window.setTimeout(() => {
+    if (lastAppBlurAt === blurAt && lastRibbonRequestAt < blurAt) clearFormSymbolEditor();
+  }, 900);
+});
+window.addEventListener('focus', () => {
+  if (lastAppBlurAt && lastRibbonRequestAt < lastAppBlurAt) clearFormSymbolEditor();
+});
 
 function openPanelSection(sectionId) {
   const section = document.getElementById(sectionId);
@@ -72,6 +234,23 @@ function readSectionRequest(value) {
 
 window.addEventListener('storage', (event) => {
   if (event.key === SECTION_REQUEST_KEY) readSectionRequest(event.newValue);
+});
+
+window.addEventListener('storage', (event) => {
+  if (event.key !== FORM_SYMBOL_REQUEST_KEY) return;
+  lastRibbonRequestAt = Date.now();
+  try {
+    const request = JSON.parse(event.newValue || 'null');
+    if (!request || typeof request.symbol !== 'string' || !ZSpec.symbols.includes(request.symbol)) return;
+    if (!Number.isFinite(request.requestedAt) || Date.now() - request.requestedAt > 15000) return;
+    const field = document.getElementById(request.fieldId);
+    if (!ZWordFieldSymbols.supports(field)) return;
+    insertIntoFormSymbolEditor(field, request.symbol);
+  } catch {} finally {
+    try {
+      if (localStorage.getItem(FORM_SYMBOL_REQUEST_KEY) === event.newValue) localStorage.removeItem(FORM_SYMBOL_REQUEST_KEY);
+    } catch {}
+  }
 });
 
 if (window.location.hash) {
@@ -129,7 +308,6 @@ function refreshControls() {
   for (const button of wpsButtons) button.disabled = !wpsReady;
   typeCheckButton.disabled = !wpsReady || !cztReady;
   bracketCheckButton.disabled = !wpsReady;
-  for (const button of symbolHost.querySelectorAll('button')) button.disabled = !wpsReady;
 }
 
 function makeSymbolButton(symbol) {
@@ -139,10 +317,21 @@ function makeSymbolButton(symbol) {
   button.textContent = symbol;
   button.title = I18n.t('button.insertSymbol', { symbol });
   button.setAttribute('aria-label', I18n.t('button.insertSymbol', { symbol }));
-  button.disabled = true;
+  button.addEventListener('mousedown', (event) => {
+    if (ZWordFieldSymbols.supports(document.activeElement)) event.preventDefault();
+  });
   button.addEventListener('click', () => {
+    const focusedEditor = ZWordFieldSymbols.supports(document.activeElement)
+      ? document.activeElement
+      : (document.hasFocus() && Date.now() - activeFormSymbolEditorAt <= FORM_SYMBOL_TARGET_MAX_AGE ? activeFormSymbolEditor : null);
+    if (focusedEditor && insertIntoFormSymbolEditor(focusedEditor, symbol)) return;
+    const app = application();
+    if (!app || !app.Selection) {
+      localizedState(connection, 'connection.wpsUnavailable', {}, 'error');
+      return;
+    }
     try {
-      application().Selection.TypeText(symbol);
+      app.Selection.TypeText(symbol);
       localizedState(connection, 'connection.insertedSymbol', { symbol }, 'success');
     } catch (error) {
       localizedState(connection, 'connection.insertSymbolFailed', { symbol, error: I18n.translateError(error) }, 'error');
@@ -478,6 +667,8 @@ function populateTypeOperators(selectedId = 'partialFunction') {
 
 populateTypeOperators();
 renderSymbols();
+renderFormSymbolCategory();
+renderFormSymbolGrid();
 
 languageSelect.addEventListener('change', () => {
   const selectedOperator = typeOperator.value;
@@ -486,6 +677,8 @@ languageSelect.addEventListener('change', () => {
   refreshLocalizedStates();
   populateTypeOperators(selectedOperator);
   renderSymbols();
+  renderFormSymbolCategory();
+  renderFormSymbolGrid();
   updateSchemaPreview();
   updateGivenPreview();
   updateFreePreview();

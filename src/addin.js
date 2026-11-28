@@ -111,12 +111,34 @@ function OpenZWordSection(control) {
   return sectionId ? showTaskPane(sectionId) : showTaskPane('symbols-panel');
 }
 
+function requestFormSymbolInsertion(app, symbol) {
+  if (!window.ZWordFieldSymbols) return false;
+  try {
+    const target = JSON.parse(localStorage.getItem(window.ZWordFieldSymbols.targetStorageKey) || 'null');
+    if (!target || !window.ZWordFieldSymbols.supports(target.fieldId)) return false;
+    if (!Number.isFinite(target.updatedAt) || Date.now() - target.updatedAt > 5 * 60 * 1000) return false;
+    const pane = findTaskPane(app);
+    if (!pane || !pane.Visible) return false;
+    localStorage.setItem(window.ZWordFieldSymbols.requestStorageKey, JSON.stringify({
+      fieldId: target.fieldId,
+      symbol,
+      requestedAt: Date.now(),
+      requestId: `${Date.now()}-${Math.random().toString(36).slice(2)}`
+    }));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function InsertZSymbolFromRibbon(control) {
   const symbol = ribbonSymbols[controlId(control)];
   if (!symbol) return false;
   try {
     const app = wpsApplication();
-    if (!app || !app.Selection) throw new Error('WPS Writer document is unavailable.');
+    if (!app) throw new Error('WPS Writer document is unavailable.');
+    if (requestFormSymbolInsertion(app, symbol)) return true;
+    if (!app.Selection) throw new Error('WPS Writer document is unavailable.');
     app.Selection.TypeText(symbol);
     return true;
   } catch (error) {

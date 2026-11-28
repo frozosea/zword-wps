@@ -44,6 +44,7 @@
 - Use a single-column layout sized for a narrow pane. Keep the symbol matrix compact; pair fields only when the available width permits.
 - Preserve the classic light-blue ribbon chrome, thin dividers, raised symbol buttons, and blue section captions. Keep notation previews in a stable monospace treatment.
 - Language changes update labels and statuses immediately, preserve field values, and persist only the language preference in local storage.
+- Expression and declaration fields expose a contextual Ω picker; selected symbols replace the current selection at the caret without requiring an active WPS document. Ribbon and main-palette symbols target the active form field when one is selected.
 - Error messages should state what needs correction and preserve technical names such as CZT and WPS.
 
 ## Visual language
