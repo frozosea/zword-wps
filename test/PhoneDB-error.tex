@@ -1,0 +1,14 @@
+\begin{zsection}
+\SECTION ZWordDocument \parents standard\_toolkit
+\end{zsection}
+
+\begin{zed}
+[Person, Phone]
+\end{zed}
+
+\begin{schema}{PhoneDB}
+members : \power Person \\
+hasphone : Person \pfun Phone
+\where
+\dom hasphone \subseteq missingMembers
+\end{schema}

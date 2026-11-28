@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<JsPlugin>
+  <ApiVersion>1.0.0</ApiVersion>
+  <Name>ZWord</Name>
+  <Description>Локальные инструменты для редактирования и проверки Z-спецификаций в WPS Writer.</Description>
+</JsPlugin>

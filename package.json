@@ -1,0 +1,14 @@
+{
+  "name": "zword-wps",
+  "version": "0.2.0",
+  "private": true,
+  "description": "A local WPS Writer add-in for Z notation and Community Z Tools.",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js",
+    "test:czt": "node scripts/test-czt.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

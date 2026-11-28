@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<customUI xmlns="http://schemas.microsoft.com/office/2006/01/customui" onLoad="OnAddinLoad">
+  <ribbon startFromScratch="false">
+    <tabs>
+      <tab id="zwordTab" label="ZWord">
+        <group id="zwordGroup" label="Z notation">
+          <button id="zwordOpenPanel" label="Открыть ZWord" onAction="OpenZWordPanel" size="large" visible="true"/>
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>
