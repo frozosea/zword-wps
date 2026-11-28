@@ -6,7 +6,8 @@
 
 ## Возможности
 
-- Группированная палитра Z-символов и операторов для вставки в текущую позицию курсора WPS Writer.
+- Вкладка Z в ленте WPS повторяет структуру Z Word Tools 3.3: группы Paragraphs, Schemas, Logic, Sets, Relations, Functions, Numbers, Sequences, Bags и Tools. Кнопки символов вставляют запись в позицию курсора, а кнопки форм открывают нужный раздел панели.
+- Палитра Z оформлена как компактное окно старого Word и показывает группы символов Z; выбор языка синхронизируется с подписями вкладки WPS.
 - Схемы с рамкой, именем и разделительной линией между объявлениями и предикатами. Это обычные редактируемые таблицы WPS, не изображения.
 - Вставка Schema, Axiomatic Definition, Generic Definition, Given Types, Free Types и Horizontal Schema.
 - Формы создания базовых типов (`[Person, Phone]`) и свободных типов с конструкторами, включая конструкторы с аргументами. Конструктор типа помогает собрать множества, произведения, отношения и распространённые виды функций.
@@ -32,7 +33,7 @@ WPS использует собственные `Application` / `Selection` / `T
 ./start.sh
 ```
 
-Установщик добавляет локальную запись `ZWord` в WPS `publish.xml` пользователя без `sudo` и не отправляет данные наружу. Backend и веб-панель доступны на `http://127.0.0.1:38454`. Пока панель используется, оставьте `start.sh` запущенным. Перезапустите WPS Writer после установки и откройте вкладку **ZWord → Открыть ZWord**.
+Установщик добавляет локальную запись `ZWord` в WPS `publish.xml` пользователя без `sudo` и не отправляет данные наружу. Backend и веб-панель доступны на `http://127.0.0.1:38454`. Пока панель используется, оставьте `start.sh` запущенным. Перезапустите WPS Writer, откройте вкладку **Z** и выберите нужную команду либо **Open ZWord**.
 
 Удаление регистрации:
 
@@ -73,6 +74,7 @@ npm run test:czt
 
 - [Разработка WPS-клиента и поддержка macOS](https://open.wps.cn/documents/app-integration-dev/wps365/client/wpsoffice/wps-integration-mode/wps-client-dev-introduction)
 - [Создание первого JS Add-in](https://open.wps.cn/documents/app-integration-dev/wps365/client/wpsoffice/wps-integration-mode/wps-addin-development/generate-the-first-wps-addin)
+- [Настройка ленты WPS](https://open.wps.cn/documents/app-integration-dev/wps365/client/wpsoffice/jsapi/addin-api/customize-ribbon/overview)
 - [Selection API](https://open.wps.cn/documents/app-integration-dev/wps365/client/wpsoffice/jsapi/wps/Selection/obj)
 - [Range.Select API](https://open.wps.cn/documents/app-integration-dev/wps365/client/wpsoffice/jsapi/wps/Range/member/Select)
 - [Tables.Add API](https://open.wps.cn/documents/app-integration-dev/wps365/client/wpsoffice/jsapi/wps/Tables/member/Add)

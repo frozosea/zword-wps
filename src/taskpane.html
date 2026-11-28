@@ -32,9 +32,20 @@
       </label>
     </header>
 
-    <section class="section-card" aria-labelledby="types-title">
+    <section id="symbols-panel" class="section-card palette-card" aria-labelledby="symbols-title">
+      <div class="palette-titlebar">
+        <div class="palette-title-lockup">
+          <span class="palette-window-icon" aria-hidden="true">Z</span>
+          <h2 id="symbols-title" data-i18n="section.palette">Z Palette</h2>
+        </div>
+        <span class="palette-version">ZStd</span>
+      </div>
+      <p class="hint" data-i18n="hint.palette">Select a symbol to insert it at the current WPS cursor position.</p>
+      <div id="symbols" class="symbol-groups" aria-labelledby="symbols-title"></div>
+    </section>
+
+    <section id="types-panel" class="section-card" aria-labelledby="types-title">
       <div class="section-heading">
-        <span class="section-mark type-mark" aria-hidden="true">01</span>
         <h2 id="types-title" data-i18n="section.types">Types</h2>
       </div>
       <p class="hint" data-i18n="hint.types">Create given, free, and named types, then build typed declarations for your schema.</p>
@@ -106,9 +117,8 @@ node : Tree × Tree</textarea>
       </details>
     </section>
 
-    <section class="section-card" aria-labelledby="schema-title">
+    <section id="schema-panel" class="section-card" aria-labelledby="schema-title">
       <div class="section-heading">
-        <span class="section-mark schema-mark" aria-hidden="true">02</span>
         <h2 id="schema-title" data-i18n="section.schema">Schema</h2>
       </div>
       <label for="schema-name" data-i18n="label.schemaName">Schema name</label>
@@ -123,9 +133,8 @@ hasphone : Person ⇸ Phone</textarea>
       <button id="insert-schema" class="button-primary" type="button" disabled data-i18n="button.insertSchema">Insert schema at cursor</button>
     </section>
 
-    <section class="section-card" aria-labelledby="definitions-title">
+    <section id="definitions-panel" class="section-card" aria-labelledby="definitions-title">
       <div class="section-heading">
-        <span class="section-mark definitions-mark" aria-hidden="true">03</span>
         <h2 id="definitions-title" data-i18n="section.definitions">Definitions</h2>
       </div>
       <details class="sub-card">
@@ -165,27 +174,16 @@ hasphone : Person ⇸ Phone</textarea>
       </details>
     </section>
 
-    <section class="section-card" aria-labelledby="symbols-title">
+    <section id="index-panel" class="section-card" aria-labelledby="index-title">
       <div class="section-heading">
-        <span class="section-mark palette-mark" aria-hidden="true">04</span>
-        <h2 id="symbols-title" data-i18n="section.palette">Z palette</h2>
-      </div>
-      <p class="hint" data-i18n="hint.palette">Select a symbol to insert it at the current WPS cursor position.</p>
-      <div id="symbols" class="symbol-groups" aria-labelledby="symbols-title"></div>
-    </section>
-
-    <section class="section-card" aria-labelledby="index-title">
-      <div class="section-heading">
-        <span class="section-mark index-mark" aria-hidden="true">05</span>
         <h2 id="index-title" data-i18n="section.index">Document index</h2>
       </div>
       <button id="refresh-index" class="button-secondary" type="button" disabled data-i18n="button.refreshIndex">Refresh index</button>
       <div id="document-index" class="document-index" aria-live="polite"><p class="hint" data-i18n="empty.indexIntro">Types, schemas, declarations, and their links will appear here.</p></div>
     </section>
 
-    <section class="section-card check-card" aria-labelledby="check-title">
+    <section id="check-panel" class="section-card check-card" aria-labelledby="check-title">
       <div class="section-heading">
-        <span class="section-mark check-mark" aria-hidden="true">06</span>
         <h2 id="check-title" data-i18n="section.check">Specification checks</h2>
       </div>
       <p class="hint" data-i18n="hint.check">Add the given types used by your schemas. Checks run on ZWord blocks in the current document.</p>
@@ -194,9 +192,8 @@ hasphone : Person ⇸ Phone</textarea>
       <div id="connection" class="connection-status" role="status" aria-live="polite" data-locale-key="connection.initial">Connecting to WPS Writer and checking local CZT…</div>
     </section>
 
-    <section class="section-card results-card" aria-labelledby="results-title">
+    <section id="results-panel" class="section-card results-card" aria-labelledby="results-title">
       <div class="section-heading">
-        <span class="section-mark results-mark" aria-hidden="true">07</span>
         <h2 id="results-title" data-i18n="section.results">Results</h2>
       </div>
       <div id="result-status" class="result-status" role="status" aria-live="polite" data-i18n="status.notRun">No check has run yet.</div>

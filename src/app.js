@@ -40,6 +40,7 @@ const horizontalDeclarations = document.getElementById('horizontal-declarations'
 const horizontalPredicates = document.getElementById('horizontal-predicates');
 const horizontalPreview = document.getElementById('horizontal-preview');
 const languageSelect = document.getElementById('language-select');
+const SECTION_REQUEST_KEY = 'zword-open-section';
 
 const wpsButtons = [
   'insert-given-types', 'insert-free-type', 'insert-type-alias', 'add-type-declaration', 'refresh-types',
@@ -52,6 +53,32 @@ let lastCztLineMap = null;
 let lastBracketErrors = null;
 
 I18n.init(document);
+
+function openPanelSection(sectionId) {
+  const section = document.getElementById(sectionId);
+  if (!section) return false;
+  section.scrollIntoView({ block: 'start', behavior: 'auto' });
+  section.tabIndex = -1;
+  section.focus({ preventScroll: true });
+  return true;
+}
+
+function readSectionRequest(value) {
+  try {
+    const request = JSON.parse(value || 'null');
+    if (request && typeof request.sectionId === 'string') openPanelSection(request.sectionId);
+  } catch {}
+}
+
+window.addEventListener('storage', (event) => {
+  if (event.key === SECTION_REQUEST_KEY) readSectionRequest(event.newValue);
+});
+
+if (window.location.hash) {
+  openPanelSection(decodeURIComponent(window.location.hash.slice(1)));
+} else {
+  try { readSectionRequest(localStorage.getItem(SECTION_REQUEST_KEY)); } catch {}
+}
 
 function application() {
   return window.Application || window.wps || null;
@@ -108,6 +135,7 @@ function refreshControls() {
 function makeSymbolButton(symbol) {
   const button = document.createElement('button');
   button.type = 'button';
+  if (Array.from(symbol).length > 2) button.classList.add('symbol-text');
   button.textContent = symbol;
   button.title = I18n.t('button.insertSymbol', { symbol });
   button.setAttribute('aria-label', I18n.t('button.insertSymbol', { symbol }));
@@ -127,6 +155,7 @@ function renderSymbols() {
   symbolHost.replaceChildren();
   for (const group of ZSpec.symbolGroups) {
     const details = document.createElement('details');
+    details.open = true;
     const summary = document.createElement('summary');
     const grid = document.createElement('div');
     summary.textContent = I18n.t(`group.${group.id}`);

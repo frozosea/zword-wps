@@ -2,9 +2,89 @@
 <customUI xmlns="http://schemas.microsoft.com/office/2006/01/customui" onLoad="OnAddinLoad">
   <ribbon startFromScratch="false">
     <tabs>
-      <tab id="zwordTab" label="ZWord">
-        <group id="zwordGroup" label="Z notation">
-          <button id="zwordOpenPanel" label="Открыть ZWord" onAction="OpenZWordPanel" size="large" visible="true"/>
+      <tab id="zwordTab" getLabel="GetRibbonLabel" keytip="Z">
+        <group id="groupParagraphs" getLabel="GetRibbonLabel">
+          <button id="ribbonTypes" getLabel="GetRibbonLabel" onAction="OpenZWordSection" size="large" screentip="Types"/>
+          <button id="ribbonSchema" getLabel="GetRibbonLabel" onAction="OpenZWordSection" size="large" screentip="Create a schema"/>
+          <button id="ribbonDefinitions" getLabel="GetRibbonLabel" onAction="OpenZWordSection" size="large" screentip="Z definitions"/>
+          <button id="ribbonPalette" getLabel="GetRibbonLabel" onAction="OpenZWordSection" size="large" screentip="Open the Z symbol palette"/>
+        </group>
+        <group id="groupSchemas" getLabel="GetRibbonLabel">
+          <button id="ribbonDelta" label="Δ" onAction="InsertZSymbolFromRibbon" screentip="Delta schema"/>
+          <button id="ribbonXi" label="Ξ" onAction="InsertZSymbolFromRibbon" screentip="Xi schema"/>
+          <button id="ribbonTheta" label="θ" onAction="InsertZSymbolFromRibbon" screentip="Theta expression"/>
+          <button id="ribbonSchemaHide" label="hide" onAction="InsertZSymbolFromRibbon" screentip="Schema hiding"/>
+          <button id="ribbonSchemaProject" label="project" onAction="InsertZSymbolFromRibbon" screentip="Schema projection"/>
+          <button id="ribbonSchemaPre" label="pre" onAction="InsertZSymbolFromRibbon" screentip="Schema precondition"/>
+        </group>
+        <group id="groupLogic" getLabel="GetRibbonLabel">
+          <button id="ribbonForall" label="∀" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonExists" label="∃" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonAnd" label="∧" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonOr" label="∨" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonNot" label="¬" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonImplies" label="⇒" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonIff" label="⇔" onAction="InsertZSymbolFromRibbon"/>
+        </group>
+        <group id="groupSets" getLabel="GetRibbonLabel">
+          <button id="ribbonPower" label="ℙ" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonPowerOne" label="ℙ₁" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonEmpty" label="∅" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonIn" label="∈" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonSubset" label="⊆" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonUnion" label="∪" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonIntersection" label="∩" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonProduct" label="×" onAction="InsertZSymbolFromRibbon"/>
+        </group>
+        <group id="groupRelations" getLabel="GetRibbonLabel">
+          <button id="ribbonRelation" label="↔" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonDomain" label="dom" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonRange" label="ran" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonCompose" label="⨾" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonInverse" label="∼" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonImageLeft" label="⦇" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonImageRight" label="⦈" onAction="InsertZSymbolFromRibbon"/>
+        </group>
+        <group id="groupFunctions" getLabel="GetRibbonLabel">
+          <button id="ribbonPartialFunction" label="⇸" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonTotalFunction" label="→" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonPartialInjection" label="⤔" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonInjection" label="↣" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonSurjection" label="↠" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonBijection" label="⤖" onAction="InsertZSymbolFromRibbon"/>
+        </group>
+        <group id="groupNumbers" getLabel="GetRibbonLabel">
+          <button id="ribbonNatural" label="ℕ" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonNaturalOne" label="ℕ₁" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonInteger" label="ℤ" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonLessEqual" label="≤" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonGreaterEqual" label="≥" onAction="InsertZSymbolFromRibbon"/>
+        </group>
+        <group id="groupSequences" getLabel="GetRibbonLabel">
+          <button id="ribbonSequence" label="seq" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonSequenceOne" label="seq₁" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonSequenceOpen" label="⟨" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonSequenceClose" label="⟩" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonConcat" label="⁀" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonHead" label="head" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonTail" label="tail" onAction="InsertZSymbolFromRibbon"/>
+        </group>
+        <group id="groupBags" getLabel="GetRibbonLabel">
+          <button id="ribbonBagLeft" label="⟅" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonBagRight" label="⟆" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonBag" label="bag" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonBagUnion" label="⊎" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonBagDifference" label="⊖" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonBagScale" label="⊗" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonBagIn" label="⋿" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonBagSubset" label="⊑" onAction="InsertZSymbolFromRibbon"/>
+          <button id="ribbonBagCount" label="bcount" onAction="InsertZSymbolFromRibbon"/>
+        </group>
+        <group id="groupTools" getLabel="GetRibbonLabel">
+          <button id="ribbonCheck" getLabel="GetRibbonLabel" onAction="OpenZWordSection" size="large"/>
+          <button id="ribbonBrackets" getLabel="GetRibbonLabel" onAction="OpenZWordSection" size="large"/>
+          <button id="ribbonIndex" getLabel="GetRibbonLabel" onAction="OpenZWordSection" size="large"/>
+          <button id="ribbonOpen" getLabel="GetRibbonLabel" onAction="OpenZWordPanel" size="large"/>
         </group>
       </tab>
     </tabs>
