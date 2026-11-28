@@ -6,13 +6,14 @@
   'use strict';
 
   const symbolGroups = [
-    { id: 'logic', name: 'Логика', symbols: ['∀', '∃', '∧', '∨', '¬', '⇒', '⇔', '⊢', '•', '@'] },
     { id: 'schemas', name: 'Схемы', symbols: ['Δ', 'Ξ', 'θ', 'hide', 'project', 'pre', 'semi', 'pipe'] },
+    { id: 'logic', name: 'Логика', symbols: ['∀', '∃', '∧', '∨', '¬', '⇒', '⇔', '⊢', '•', '@'] },
     { id: 'sets', name: 'Типы и множества', symbols: ['ℙ', 'ℙ₁', 'ℱ', 'ℱ₁', '∅', '∈', '∉', '⊆', '⊂', '∪', '∩', '∖', '△', '⋃', '⋂', 'disjoint', 'partition', '×'] },
     { id: 'relations', name: 'Отношения', symbols: ['↔', 'dom', 'ran', 'id', '⨾', '∘', '◁', '▷', '⩤', '⩥', '∼', '⦇', '⦈', '⊕', '⁺', '⁎'] },
     { id: 'functions', name: 'Функции', symbols: ['⇸', '→', '⤔', '↣', '⤀', '↠', '⤖', '⇻', '⤕', '↦'] },
-    { id: 'sequences', name: 'Последовательности', symbols: ['seq', 'seq_1', 'iseq', '⟨', '⟩', '⁀', 'rev', 'head', 'last', 'tail', 'front', 'squash', '↾', '↿', 'prefix', 'suffix', 'infix', 'dcat'] },
     { id: 'numbers', name: 'Числа', symbols: ['ℕ', 'ℕ₁', 'ℤ', 'succ', '−', '≤', '<', '≥', '>', '∗', 'div', 'mod', '..', '#', 'min', 'max'] },
+    { id: 'sequences', name: 'Последовательности', symbols: ['seq', 'seq_1', 'iseq', '⟨', '⟩', '⁀', 'rev', 'head', 'last', 'tail', 'front', 'squash', '↾', '↿', 'prefix', 'suffix', 'infix', 'dcat'] },
+    { id: 'bags', name: 'Мультимножества', symbols: ['⟅', '⟆', 'bag', '⊎', '⊖', '⊗', '⋿', '⊑', 'bcount'] },
     { id: 'greek', name: 'Греческие имена', symbols: ['α', 'β', 'γ', 'δ', 'ε', 'ζ', 'η', 'ι', 'κ', 'μ', 'ν', 'ξ', 'π', 'ρ', 'σ', 'τ', 'υ', 'φ', 'χ', 'ψ', 'ω', 'Γ', 'Θ', 'Λ', 'Π', 'Σ', 'Υ', 'Φ', 'Ψ', 'Ω'] }
   ];
 
@@ -34,6 +35,8 @@
     ['⟪', '\\ldata'], ['⟫', '\\rdata'], ['⟨', '\\langle'], ['⟩', '\\rangle'],
     ['⁀', '\\cat'], ['↾', '\\extract'], ['↿', '\\filter'], ['ℕ₁', '\\nat_1'],
     ['ℙ₁', '\\power_1'], ['ℱ₁', '\\finset_1'], ['≤', '\\leq'], ['≥', '\\geq'],
+    ['⟅', '\\lbag'], ['⟆', '\\rbag'], ['⋿', '\\inbag'], ['⊑', '\\subbageq'],
+    ['⊎', '\\uplus'], ['⊖', '\\uminus'], ['⊗', '\\otimes'],
     ['≠', '\\neq'], ['−', '\\negate'], ['∗', '*'], ['≙', '=='],
     ['α', '\\alpha'], ['β', '\\beta'], ['γ', '\\gamma'], ['δ', '\\delta'],
     ['ε', '\\epsilon'], ['ζ', '\\zeta'], ['η', '\\eta'], ['ι', '\\iota'],
@@ -48,7 +51,8 @@
     ['seq_1', '\\seq_1'], ['seq', '\\seq'], ['iseq', '\\iseq'],
     ['succ', '\\succ'], ['div', '\\div'], ['mod', '\\mod'], ['pre', '\\pre'],
     ['hide', '\\hide'], ['project', '\\project'], ['semi', '\\semi'],
-    ['pipe', '\\pipe'], ['disjoint', '\\disjoint'], ['partition', '\\partition']
+    ['pipe', '\\pipe'], ['disjoint', '\\disjoint'], ['partition', '\\partition'],
+    ['bag', '\\bag'], ['bcount', '\\bcount']
   ]);
 
   const typeOperators = [

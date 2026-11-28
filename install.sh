@@ -23,4 +23,4 @@ node "$ROOT/scripts/register-wps.js" install
 rm -f "$OLD_WORD_MANIFEST"
 printf 'Start the local server with: %s/start.sh\n' "$ROOT"
 printf 'Restart WPS Writer if it is already open.\n'
-printf 'CZT is read from ~/.local/share/czt/czt.jar, CZT_JAR, or the existing local CZT installation.\n'
+printf 'CZT is detected from standard user locations or downloaded from SourceForge on the first type check.\n'

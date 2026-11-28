@@ -23,9 +23,11 @@ test('all static task pane labels have English, Russian, and Simplified Chinese 
 test('locale changes and validation errors are translated without changing Z input', () => {
   I18n.setLocale('zh-CN', false);
   assert.equal(I18n.t('button.typeCheck'), '使用 CZT 检查');
+  assert.equal(I18n.translateError('Не удалось загрузить CZT с официального сервера. Проверьте подключение к интернету и повторите проверку.'), '无法从 CZT 官方服务器下载文件。请检查网络连接后重试。');
   assert.equal(I18n.translateError('Тип Person указан несколько раз.'), '类型 Person 重复。');
   assert.equal(I18n.translateError('Выберите конструктор типа.'), '请选择类型运算符。');
   I18n.setLocale('ru', false);
+  assert.equal(I18n.translateError('Java не найден. Установите Java 17 или новее и перезапустите ZWord.'), 'Java не найдена. Установите Java 17 или новее и перезапустите ZWord.');
   assert.equal(I18n.translateError('Введите тип или типовое выражение.'), 'Введите тип или типовое выражение.');
   I18n.setLocale('en', false);
   assert.equal(I18n.translateError('Введите второй тип.'), 'Enter the second type.');

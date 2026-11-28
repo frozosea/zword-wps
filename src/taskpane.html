@@ -8,6 +8,7 @@
   <link rel="icon" href="/icon-32.png" type="image/png">
   <link rel="stylesheet" href="/style.css">
   <script defer src="/i18n.js"></script>
+  <script defer src="/field-symbols.js"></script>
   <script defer src="/zspec.js"></script>
   <script defer src="/wps-document.js"></script>
   <script defer src="/app.js"></script>
@@ -32,9 +33,20 @@
       </label>
     </header>
 
-    <section class="section-card" aria-labelledby="types-title">
+    <section id="symbols-panel" class="section-card palette-card" aria-labelledby="symbols-title">
+      <div class="palette-titlebar">
+        <div class="palette-title-lockup">
+          <span class="palette-window-icon" aria-hidden="true">Z</span>
+          <h2 id="symbols-title" data-i18n="section.palette">Z Palette</h2>
+        </div>
+        <span class="palette-version">ZStd</span>
+      </div>
+      <p class="hint" data-i18n="hint.palette">Select a symbol to insert it at the current WPS cursor position.</p>
+      <div id="symbols" class="symbol-groups" aria-labelledby="symbols-title"></div>
+    </section>
+
+    <section id="types-panel" class="section-card" aria-labelledby="types-title">
       <div class="section-heading">
-        <span class="section-mark type-mark" aria-hidden="true">01</span>
         <h2 id="types-title" data-i18n="section.types">Types</h2>
       </div>
       <p class="hint" data-i18n="hint.types">Create given, free, and named types, then build typed declarations for your schema.</p>
@@ -51,7 +63,10 @@
         <div class="details-body">
           <label for="free-type-name" data-i18n="label.freeTypeName">Type name</label>
           <input id="free-type-name" autocomplete="off" value="Tree">
-          <label for="free-type-constructors" data-i18n="label.freeConstructors">Constructors, one per line</label>
+          <div class="field-label-row">
+            <label for="free-type-constructors" data-i18n="label.freeConstructors">Constructors, one per line</label>
+            <button class="field-symbol-trigger" type="button" data-symbol-target="free-type-constructors" aria-haspopup="dialog" aria-expanded="false" data-i18n-title="button.insertSymbolIntoField" data-i18n-aria-label="button.insertSymbolIntoField"><span aria-hidden="true">Ω</span></button>
+          </div>
           <textarea id="free-type-constructors" rows="3" aria-describedby="free-type-help">leaf
 node : Tree × Tree</textarea>
           <p id="free-type-help" class="hint" data-i18n="hint.freeType">Use leaf for a simple constructor or node : Tree × Tree for a constructor with arguments.</p>
@@ -65,7 +80,10 @@ node : Tree × Tree</textarea>
         <div class="details-body">
           <label for="type-alias-name" data-i18n="label.typeAliasName">Type name</label>
           <input id="type-alias-name" autocomplete="off" value="Date">
-          <label for="type-alias-expression" data-i18n="label.typeAliasExpression">Definition</label>
+          <div class="field-label-row">
+            <label for="type-alias-expression" data-i18n="label.typeAliasExpression">Definition</label>
+            <button class="field-symbol-trigger" type="button" data-symbol-target="type-alias-expression" aria-haspopup="dialog" aria-expanded="false" data-i18n-title="button.insertSymbolIntoField" data-i18n-aria-label="button.insertSymbolIntoField"><span aria-hidden="true">Ω</span></button>
+          </div>
           <input id="type-alias-expression" autocomplete="off" value="ℕ">
           <p class="hint" data-i18n="hint.typeAlias">For example, Date == ℕ. Use a free type for alternatives.</p>
           <pre id="type-alias-preview" class="code-preview" aria-live="polite">Date == ℕ</pre>
@@ -80,11 +98,17 @@ node : Tree × Tree</textarea>
       <select id="type-operator"></select>
       <div class="field-pair">
         <div class="field">
-          <label for="type-left" data-i18n="label.typeLeft">Type</label>
+          <div class="field-label-row">
+            <label for="type-left" data-i18n="label.typeLeft">Type</label>
+            <button class="field-symbol-trigger" type="button" data-symbol-target="type-left" aria-haspopup="dialog" aria-expanded="false" data-i18n-title="button.insertSymbolIntoField" data-i18n-aria-label="button.insertSymbolIntoField"><span aria-hidden="true">Ω</span></button>
+          </div>
           <input id="type-left" autocomplete="off" value="Person">
         </div>
         <div id="type-right-field" class="field">
-          <label for="type-right" data-i18n="label.typeRight">Second type</label>
+          <div class="field-label-row">
+            <label for="type-right" data-i18n="label.typeRight">Second type</label>
+            <button class="field-symbol-trigger" type="button" data-symbol-target="type-right" aria-haspopup="dialog" aria-expanded="false" data-i18n-title="button.insertSymbolIntoField" data-i18n-aria-label="button.insertSymbolIntoField"><span aria-hidden="true">Ω</span></button>
+          </div>
           <input id="type-right" autocomplete="off" value="Phone">
         </div>
       </div>
@@ -106,34 +130,44 @@ node : Tree × Tree</textarea>
       </details>
     </section>
 
-    <section class="section-card" aria-labelledby="schema-title">
+    <section id="schema-panel" class="section-card" aria-labelledby="schema-title">
       <div class="section-heading">
-        <span class="section-mark schema-mark" aria-hidden="true">02</span>
         <h2 id="schema-title" data-i18n="section.schema">Schema</h2>
       </div>
       <label for="schema-name" data-i18n="label.schemaName">Schema name</label>
       <input id="schema-name" autocomplete="off" value="PhoneDB">
-      <label for="declarations" data-i18n="label.declarations">Declarations</label>
+      <div class="field-label-row">
+        <label for="declarations" data-i18n="label.declarations">Declarations</label>
+        <button class="field-symbol-trigger" type="button" data-symbol-target="declarations" aria-haspopup="dialog" aria-expanded="false" data-i18n-title="button.insertSymbolIntoField" data-i18n-aria-label="button.insertSymbolIntoField"><span aria-hidden="true">Ω</span></button>
+      </div>
       <textarea id="declarations" rows="3">members : ℙ Person
 hasphone : Person ⇸ Phone</textarea>
-      <label for="predicates" data-i18n="label.predicates">Predicates</label>
+      <div class="field-label-row">
+        <label for="predicates" data-i18n="label.predicates">Predicates</label>
+        <button class="field-symbol-trigger" type="button" data-symbol-target="predicates" aria-haspopup="dialog" aria-expanded="false" data-i18n-title="button.insertSymbolIntoField" data-i18n-aria-label="button.insertSymbolIntoField"><span aria-hidden="true">Ω</span></button>
+      </div>
       <textarea id="predicates" rows="2">dom hasphone ⊆ members</textarea>
       <div class="subsection-heading"><h3 data-i18n="heading.preview">Preview</h3></div>
       <pre id="schema-preview" class="schema-preview" aria-live="polite"></pre>
       <button id="insert-schema" class="button-primary" type="button" disabled data-i18n="button.insertSchema">Insert schema at cursor</button>
     </section>
 
-    <section class="section-card" aria-labelledby="definitions-title">
+    <section id="definitions-panel" class="section-card" aria-labelledby="definitions-title">
       <div class="section-heading">
-        <span class="section-mark definitions-mark" aria-hidden="true">03</span>
         <h2 id="definitions-title" data-i18n="section.definitions">Definitions</h2>
       </div>
       <details class="sub-card">
         <summary data-i18n="summary.axdef">Axiomatic definition</summary>
         <div class="details-body">
-          <label for="axdef-declarations" data-i18n="label.declarations">Declarations</label>
+          <div class="field-label-row">
+            <label for="axdef-declarations" data-i18n="label.declarations">Declarations</label>
+            <button class="field-symbol-trigger" type="button" data-symbol-target="axdef-declarations" aria-haspopup="dialog" aria-expanded="false" data-i18n-title="button.insertSymbolIntoField" data-i18n-aria-label="button.insertSymbolIntoField"><span aria-hidden="true">Ω</span></button>
+          </div>
           <textarea id="axdef-declarations" rows="2">size : ℕ</textarea>
-          <label for="axdef-predicates" data-i18n="label.predicatesOptional">Predicates (optional)</label>
+          <div class="field-label-row">
+            <label for="axdef-predicates" data-i18n="label.predicatesOptional">Predicates (optional)</label>
+            <button class="field-symbol-trigger" type="button" data-symbol-target="axdef-predicates" aria-haspopup="dialog" aria-expanded="false" data-i18n-title="button.insertSymbolIntoField" data-i18n-aria-label="button.insertSymbolIntoField"><span aria-hidden="true">Ω</span></button>
+          </div>
           <textarea id="axdef-predicates" rows="2">size ≥ 0</textarea>
           <button id="insert-axdef" class="button-primary" type="button" disabled data-i18n="button.insertAxdef">Insert axdef</button>
         </div>
@@ -143,9 +177,15 @@ hasphone : Person ⇸ Phone</textarea>
         <div class="details-body">
           <label for="generic-params" data-i18n="label.genericParams">Type parameters</label>
           <input id="generic-params" autocomplete="off" value="X">
-          <label for="generic-declarations" data-i18n="label.declarations">Declarations</label>
+          <div class="field-label-row">
+            <label for="generic-declarations" data-i18n="label.declarations">Declarations</label>
+            <button class="field-symbol-trigger" type="button" data-symbol-target="generic-declarations" aria-haspopup="dialog" aria-expanded="false" data-i18n-title="button.insertSymbolIntoField" data-i18n-aria-label="button.insertSymbolIntoField"><span aria-hidden="true">Ω</span></button>
+          </div>
           <textarea id="generic-declarations" rows="2">f : X → X</textarea>
-          <label for="generic-predicates" data-i18n="label.predicatesOptional">Predicates (optional)</label>
+          <div class="field-label-row">
+            <label for="generic-predicates" data-i18n="label.predicatesOptional">Predicates (optional)</label>
+            <button class="field-symbol-trigger" type="button" data-symbol-target="generic-predicates" aria-haspopup="dialog" aria-expanded="false" data-i18n-title="button.insertSymbolIntoField" data-i18n-aria-label="button.insertSymbolIntoField"><span aria-hidden="true">Ω</span></button>
+          </div>
           <textarea id="generic-predicates" rows="2"></textarea>
           <button id="insert-gendef" class="button-primary" type="button" disabled data-i18n="button.insertGendef">Insert gendef</button>
         </div>
@@ -155,9 +195,15 @@ hasphone : Person ⇸ Phone</textarea>
         <div class="details-body">
           <label for="horizontal-name" data-i18n="label.horizontalName">Name</label>
           <input id="horizontal-name" autocomplete="off" value="Positive">
-          <label for="horizontal-declarations" data-i18n="label.declarations">Declarations</label>
+          <div class="field-label-row">
+            <label for="horizontal-declarations" data-i18n="label.declarations">Declarations</label>
+            <button class="field-symbol-trigger" type="button" data-symbol-target="horizontal-declarations" aria-haspopup="dialog" aria-expanded="false" data-i18n-title="button.insertSymbolIntoField" data-i18n-aria-label="button.insertSymbolIntoField"><span aria-hidden="true">Ω</span></button>
+          </div>
           <textarea id="horizontal-declarations" rows="2">x : ℕ</textarea>
-          <label for="horizontal-predicates" data-i18n="label.predicatesOptional">Predicates (optional)</label>
+          <div class="field-label-row">
+            <label for="horizontal-predicates" data-i18n="label.predicatesOptional">Predicates (optional)</label>
+            <button class="field-symbol-trigger" type="button" data-symbol-target="horizontal-predicates" aria-haspopup="dialog" aria-expanded="false" data-i18n-title="button.insertSymbolIntoField" data-i18n-aria-label="button.insertSymbolIntoField"><span aria-hidden="true">Ω</span></button>
+          </div>
           <textarea id="horizontal-predicates" rows="2">x &gt; 0</textarea>
           <pre id="horizontal-preview" class="code-preview" aria-live="polite"></pre>
           <button id="insert-horizontal" class="button-primary" type="button" disabled data-i18n="button.insertHorizontal">Insert horizontal schema</button>
@@ -165,27 +211,16 @@ hasphone : Person ⇸ Phone</textarea>
       </details>
     </section>
 
-    <section class="section-card" aria-labelledby="symbols-title">
+    <section id="index-panel" class="section-card" aria-labelledby="index-title">
       <div class="section-heading">
-        <span class="section-mark palette-mark" aria-hidden="true">04</span>
-        <h2 id="symbols-title" data-i18n="section.palette">Z palette</h2>
-      </div>
-      <p class="hint" data-i18n="hint.palette">Select a symbol to insert it at the current WPS cursor position.</p>
-      <div id="symbols" class="symbol-groups" aria-labelledby="symbols-title"></div>
-    </section>
-
-    <section class="section-card" aria-labelledby="index-title">
-      <div class="section-heading">
-        <span class="section-mark index-mark" aria-hidden="true">05</span>
         <h2 id="index-title" data-i18n="section.index">Document index</h2>
       </div>
       <button id="refresh-index" class="button-secondary" type="button" disabled data-i18n="button.refreshIndex">Refresh index</button>
       <div id="document-index" class="document-index" aria-live="polite"><p class="hint" data-i18n="empty.indexIntro">Types, schemas, declarations, and their links will appear here.</p></div>
     </section>
 
-    <section class="section-card check-card" aria-labelledby="check-title">
+    <section id="check-panel" class="section-card check-card" aria-labelledby="check-title">
       <div class="section-heading">
-        <span class="section-mark check-mark" aria-hidden="true">06</span>
         <h2 id="check-title" data-i18n="section.check">Specification checks</h2>
       </div>
       <p class="hint" data-i18n="hint.check">Add the given types used by your schemas. Checks run on ZWord blocks in the current document.</p>
@@ -194,9 +229,8 @@ hasphone : Person ⇸ Phone</textarea>
       <div id="connection" class="connection-status" role="status" aria-live="polite" data-locale-key="connection.initial">Connecting to WPS Writer and checking local CZT…</div>
     </section>
 
-    <section class="section-card results-card" aria-labelledby="results-title">
+    <section id="results-panel" class="section-card results-card" aria-labelledby="results-title">
       <div class="section-heading">
-        <span class="section-mark results-mark" aria-hidden="true">07</span>
         <h2 id="results-title" data-i18n="section.results">Results</h2>
       </div>
       <div id="result-status" class="result-status" role="status" aria-live="polite" data-i18n="status.notRun">No check has run yet.</div>
@@ -210,5 +244,14 @@ hasphone : Person ⇸ Phone</textarea>
 
     <footer data-i18n="footer.local">Your document stays on this Mac. The local service accepts connections only from 127.0.0.1.</footer>
   </main>
+  <div id="form-symbol-picker" class="form-symbol-picker" hidden role="dialog" aria-labelledby="form-symbol-picker-title">
+    <div class="form-symbol-picker-header">
+      <h2 id="form-symbol-picker-title" data-i18n="picker.title">Insert a Z symbol</h2>
+      <button id="close-form-symbol-picker" class="picker-close" type="button" aria-label="Close" data-i18n-title="picker.close" data-i18n-aria-label="picker.close">×</button>
+    </div>
+    <label class="sr-only" for="form-symbol-category" data-i18n="picker.category">Symbol group</label>
+    <select id="form-symbol-category" aria-controls="form-symbol-grid"></select>
+    <div id="form-symbol-grid" class="symbol-grid" role="group" aria-label="Z symbols" data-i18n-aria-label="picker.symbols"></div>
+  </div>
 </body>
 </html>
