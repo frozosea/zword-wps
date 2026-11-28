@@ -14,6 +14,12 @@ English is the default interface language. Russian and Simplified Chinese are al
 - WPS content controls tagged `zword:<kind>` keep managed blocks identifiable when the document is reopened.
 - A local-only backend that listens on `127.0.0.1` and accepts specification text, not shell commands or executable paths.
 
+## Screenshot
+
+ZWord running in WPS Writer, with the Z ribbon, an example schema, and a successful CZT type check:
+
+![ZWord in WPS Writer with an example schema and a successful CZT type check](docs/screenshots/zword-wps-type-check.png)
+
 ## Install from the DMG
 
 The installer is designed for macOS with WPS Office Writer.
